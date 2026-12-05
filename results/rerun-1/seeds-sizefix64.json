@@ -1,0 +1,19 @@
+{
+ "n_points": 210,
+ "n_dims": 7,
+ "n_deaths": 209,
+ "max_death": 1.4133969718377066,
+ "max_abs_death_dev": 7.827072323607354e-15,
+ "max_rel_death_dev": 5.5377735197992895e-15,
+ "n_deaths_dev_over_1e-5_rel": 0,
+ "max_abs_cophenetic_dev": 7.827072323607354e-15,
+ "n_pairs": 21945,
+ "n_pairs_cophenetic_dev_over_1e-5_rel": 0,
+ "layout_max_abs_coord": 15.895061337864023,
+ "projection_dtype": "float64",
+ "hull_truncations": 0,
+ "dataset": "seeds",
+ "variant": "sizefix64",
+ "topomap_commit": "a7efc4455cf4129f5e592efbf3cb4b036214cf8e",
+ "layout_seconds": 0.079
+}

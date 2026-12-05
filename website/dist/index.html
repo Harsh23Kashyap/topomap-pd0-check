@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>TopoMap PD0 check: does the layout keep the persistence diagram?</title>
+  <meta name="description" content="An independent check of TopoMap's 0-dimensional persistence guarantee on the Python release, with a case bench for every saved run.">
+  <script type="module" crossorigin src="/topomap-pd0-check/assets/main-DGHnpYGF.js"></script>
+  <link rel="stylesheet" crossorigin href="/topomap-pd0-check/assets/main-B91BDGQd.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark"><span class="mark" aria-hidden="true"></span>TopoMap PD0 check</p>
+    <nav aria-label="Sections">
+      <a href="#paper">The paper</a>
+      <a href="#study">Our study</a>
+      <a href="#bench">Case bench</a>
+      <a href="#chart">Chart</a>
+    </nav>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs data.json from the same folder; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="question">
+        <div class="lead-text">
+          <h1 id="question">Does a TopoMap layout keep the data's 0-dimensional persistence diagram?</h1>
+          <h2 class="kicker">The paper's claim</h2>
+          <p>TopoMap (IEEE SciVis 2020) places high-dimensional points in the plane so that the minimum spanning tree's edge lengths, and so every PD0 death time, stay the same. The paper proves this as Proposition 1.</p>
+          <h2 class="kicker">Sealed test: float64 storage on Seeds, Cancer and Mfeat</h2>
+          <p class="finding">With the corrected union and float64 storage, <strong class="fig">0</strong> PD0 death times were off by more than <span class="fig">1e-5</span> on <strong class="fig">3 of 3</strong> data sets.</p>
+          <p>The control, the released union with float64 storage, also had 0 violations on 3 of 3, so the sealed test could not tell the two apart. Result: inconclusive.</p>
+          <p class="action"><a class="button primary" href="#bench">Open the case bench</a></p>
+        </div>
+        <figure class="lead-figure sheet" aria-labelledby="example-cap">
+          <p class="sheet-label" id="example-cap">Saved runs: Mfeat, float64 storage, sealed test</p>
+          <p class="bar-name">Corrected union</p>
+          <div id="example-bar"></div>
+          <p class="bar-name">Released union (control)</p>
+          <div id="control-bar"></div>
+          <figcaption>The bar stands for the run's death times; filled length is the share off by more than the tolerance. It shows a count, not which deaths.</figcaption>
+        </figure>
+      </section>
+
+      <div class="halves">
+        <section id="paper" class="half" aria-labelledby="paper-h">
+          <h2 id="paper-h">The paper: TopoMap, IEEE SciVis 2020</h2>
+          <h3>What it set out to do</h3>
+          <p>Give a 2D projection of high-dimensional data with a guarantee: the connected components that appear as a distance threshold grows (the 0-dimensional persistence diagram of the Rips filtration) are the same in the layout as in the data.</p>
+          <h3>Method in plain terms</h3>
+          <p>Build the Euclidean minimum spanning tree of the data. Walk its edges from shortest to longest. Each edge joins two components; TopoMap places the two components' convex hulls side by side in the plane at exactly that edge's length, rotating and translating them so no closer pair appears. Each join is one death time in PD0.</p>
+          <h3>Claim tested here</h3>
+          <p>Proposition 1: the PD0 of the layout equals the PD0 of the input. The paper's results come from its C++ release.</p>
+        </section>
+
+        <section id="study" class="half" aria-labelledby="study-h">
+          <h2 id="study-h">Our study: the Python release at commit a7efc44</h2>
+          <p class="setting">Setting: github.com/VIDA-NYU/TopoMap-pp, exact spanning tree through mlpack, raw UCI features. A violation is a death time off by more than 1e-5 of the largest input death time.</p>
+
+          <h3>Sealed test: float64 storage, Seeds, Cancer and Mfeat</h3>
+          <p>Corrected union: 0 violations on 3 of 3 data sets. Released union (the control): 0 violations and 0 hull truncations on 3 of 3. Because the released union never truncated a hull on this cohort, the cohort did not trigger the defect we sealed a test for, and the outcome is a tie on every data set. The clean rerun matched: 12 of 12 runs, 192 fields compared, 0 differences.</p>
+
+          <h3>Development slice: Iris, the Python release and a one-line fix, before the seal</h3>
+          <p>This is a difference in setup from the paper: the Python release, not the C++ code the paper ran. On Iris the released code had 5 of 149 death times off by more than 1e-5 (largest 1.30e-2), with 2 hull truncations. Float64 storage alone did not remove them (5 of 149, largest 4.10e-2). Changing one line in UnionFind.union, which adds an index where a component size is expected, gave 0 of 149 in float32 (8.08e-7) and float64 (1.32e-15).</p>
+
+          <h3>Observed outside the seal: float32 storage, Seeds, Cancer and Mfeat</h3>
+          <p>With the layout stored as float32 and 0 truncations, the shipped code was off on Seeds 164 of 209, Cancer 9 of 682 and Mfeat 1421 of 1999 death times. The corrected union in float32 was still off on Cancer (12 of 682) and Mfeat (1410 of 1999). On this cohort the storage precision, not the size update, goes with the violations; this was observed, not a sealed test.</p>
+
+          <h3>Not run</h3>
+          <p>The paper's C++ release was not run; every number here tests the Python release at commit a7efc44.</p>
+        </section>
+      </div>
+
+      <section id="bench" class="bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">Case bench: every saved run</h2>
+        <p class="lede">Pick a run, read its counts, put it beside another run and export a case report. The checker in tools/check_export.py recomputes the report from the result files.</p>
+        <div class="bench-grid">
+          <fieldset class="case-list sheet">
+            <legend>Saved runs</legend>
+            <div id="cases"></div>
+          </fieldset>
+          <div class="bench-main">
+            <section class="sheet" aria-labelledby="sheet-title">
+              <h3 id="sheet-title">Run</h3>
+              <div id="sheet-bar"></div>
+              <dl class="pair-list" id="sheet"></dl>
+            </section>
+            <section class="sheet" aria-labelledby="compare-h">
+              <h3 id="compare-h">Compare</h3>
+              <label for="compare">Put beside</label>
+              <select id="compare"></select>
+              <div id="compare-out" aria-live="polite"></div>
+            </section>
+            <div class="bench-actions">
+              <button type="button" id="play" class="button">Step through variants</button>
+              <span id="playstate" class="muted" aria-live="polite">paused</span>
+              <button type="button" id="export" class="button primary">Export case report</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="chart" aria-labelledby="chart-h">
+        <h2 id="chart-h">Seeds, Cancer and Mfeat: violations per run, float32 and float64, 12 runs</h2>
+        <p class="lede">Each row is one run; the bar is the share of its death times off by more than 1e-5. Float32 rows are observed outside the sealed test.</p>
+        <div class="scroll-region" role="region" aria-label="Violations per run chart" tabindex="0">
+          <div id="chart-rows"></div>
+        </div>
+      </section>
+
+      <section class="more" aria-labelledby="more-h">
+        <h2 id="more-h">Details</h2>
+        <details>
+          <summary>Methods and limits</summary>
+          <p>Each run builds a TopoMap layout, then computes PD0 of the input and of the layout from their minimum spanning trees and counts death times whose relative deviation exceeds 1e-5. A separate validator, written with numpy only, recomputed each input's PD0 and checked every record against its receipt. Limits: one commit of the Python release, raw features, three UCI data sets plus Iris for development; mlpack 4.6.2 instead of the version in requirements.txt; diskannpy replaced by an empty module on a path that never calls it; Heart left out because its file was not identified. Layout-side values were checked against receipts, not recomputed, because layouts were not saved.</p>
+        </details>
+        <details>
+          <summary>Reproduction</summary>
+          <p>The sealed evaluation ran once through the package's job queue and again as a clean rerun into a new folder with no cached bytecode; the comparison is in results/rerun.json. Commands are in PROTOCOL.md and results/extension-run.json.</p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>TopoMap paper: arXiv 2009.01512 (Doraiswamy, Tierny, Silva, Nonato, Silva).</li>
+            <li>Code tested: github.com/VIDA-NYU/TopoMap-pp at commit a7efc44, BSD 3-Clause.</li>
+            <li>Data: Iris, Seeds, Breast Cancer Wisconsin and Multiple Features (karhunen-loeve) from the UCI Machine Learning Repository, CC BY 4.0 as listed on each UCI page.</li>
+            <li>Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of TopoMap: A 0-dimensional Homology Preserving Projection of High-Dimensional Data; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/topomap-pd0-check">Source and supplied research evidence</a></p></body>
+</html>

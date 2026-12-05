@@ -1,0 +1,19 @@
+{
+ "n_points": 683,
+ "n_dims": 9,
+ "n_deaths": 682,
+ "max_death": 9.16515138991168,
+ "max_abs_death_dev": 2.5490720645393594e-13,
+ "max_rel_death_dev": 2.7812656399164222e-14,
+ "n_deaths_dev_over_1e-5_rel": 0,
+ "max_abs_cophenetic_dev": 2.5490720645393594e-13,
+ "n_pairs": 232903,
+ "n_pairs_cophenetic_dev_over_1e-5_rel": 0,
+ "layout_max_abs_coord": 230.48835775848582,
+ "projection_dtype": "float64",
+ "hull_truncations": 0,
+ "dataset": "cancer",
+ "variant": "sizefix64",
+ "topomap_commit": "a7efc4455cf4129f5e592efbf3cb4b036214cf8e",
+ "layout_seconds": 0.264
+}

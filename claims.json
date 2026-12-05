@@ -1,0 +1,20 @@
+{"claims": [
+ {"id": "C1", "text": "With the corrected size update and float64 storage, 0 PD0 death times violated the 1e-5 tolerance on 3 of 3 data sets (Seeds, Cancer, Mfeat).", "label": "clean rerun",
+  "evidence": ["results/eval/seeds-sizefix64.json#/n_deaths_dev_over_1e-5_rel", "results/eval/cancer-sizefix64.json#/n_deaths_dev_over_1e-5_rel", "results/eval/mfeat-sizefix64.json#/n_deaths_dev_over_1e-5_rel", "results/rerun.json", "results/eval-validation.json"], "display_values": ["0", "1e-5", "3", "64"]},
+ {"id": "C2", "text": "The control, the released union with float64 storage, also had 0 violations and 0 hull truncations on 3 of 3 data sets, so the sealed test was inconclusive.", "label": "clean rerun",
+  "evidence": ["results/eval/seeds-float64.json#/hull_truncations", "results/eval/cancer-float64.json#/hull_truncations", "results/eval/mfeat-float64.json#/hull_truncations", "results/extension-primary.md", "results/rerun.json"], "display_values": ["0", "3", "64"]},
+ {"id": "C3", "text": "On Iris the released Python code had 5 of 149 PD0 death times off by more than 1e-5 relative (largest 1.30e-2), with 2 hull truncations.", "label": "actual local execution",
+  "evidence": ["results/dev-2/iris-released.json#/n_deaths_dev_over_1e-5_rel", "results/dev-2/iris-released.json#/hull_truncations"], "display_values": ["5", "149", "1e-5", "1.30e-2", "2"]},
+ {"id": "C4", "text": "With float64 storage and the released union, Iris still had 5 of 149 violations (largest 4.10e-2).", "label": "actual local execution",
+  "evidence": ["results/dev/iris-float64.json#/n_deaths_dev_over_1e-5_rel"], "display_values": ["64", "5", "149", "4.10e-2"]},
+ {"id": "C5", "text": "Correcting the size update in UnionFind.union gave 0 of 149 violations on Iris in float32 (8.08e-7) and float64 (1.32e-15).", "label": "actual local execution",
+  "evidence": ["results/dev-2/iris-sizefix32.json#/max_rel_death_dev", "results/dev-2/iris-sizefix64.json#/max_rel_death_dev"], "display_values": ["0", "149", "32", "64", "8.08e-7", "1.32e-15"]},
+ {"id": "C6", "text": "In float32 storage with 0 truncations, the shipped code violated PD0 on Seeds 164 of 209, Cancer 9 of 682 and Mfeat 1421 of 1999 death times.", "label": "clean rerun",
+  "evidence": ["results/eval/seeds-released.json#/n_deaths_dev_over_1e-5_rel", "results/eval/cancer-released.json#/n_deaths_dev_over_1e-5_rel", "results/eval/mfeat-released.json#/n_deaths_dev_over_1e-5_rel"], "display_values": ["32", "0", "164", "209", "9", "682", "1421", "1999"]},
+ {"id": "C7", "text": "The corrected union in float32 still violated on Cancer (12 of 682) and Mfeat (1410 of 1999).", "label": "clean rerun",
+  "evidence": ["results/eval/cancer-sizefix32.json#/n_deaths_dev_over_1e-5_rel", "results/eval/mfeat-sizefix32.json#/n_deaths_dev_over_1e-5_rel"], "display_values": ["32", "12", "682", "1410", "1999"]},
+ {"id": "C8", "text": "The clean rerun matched: 12 of 12 runs, 192 fields compared, 0 differences.", "label": "clean rerun",
+  "evidence": ["results/rerun.json"], "display_values": ["12", "192", "0"]},
+ {"id": "C9", "text": "The paper's C++ release was not run; this tests the Python release at commit a7efc44.", "label": "unrun",
+  "evidence": ["BASELINE_FIDELITY.md"], "display_values": []}
+]}

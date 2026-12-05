@@ -1,0 +1,176 @@
+{
+ "validator": "validate/validate_eval.py",
+ "inputs": {
+  "results/eval/cancer-float64.json": "ac6e167651923d6fd631c0b13c417c9055d056a6010a590b31edcb0fd6b2f642",
+  "results/eval/cancer-float64.receipt.json.gz": "a80adb975b8db75f8a1352d83f7e9eec07937ff5bb165d5f6ead9332cb748ea8",
+  "results/eval/cancer-released.json": "85dd777722319c5498f075cad2cb408ea9b74e685be6376c2c5c241976da0185",
+  "results/eval/cancer-released.receipt.json.gz": "735c107674ec73b680c9a0ec0127423ea5c3509cd161752415121811bb32b53b",
+  "results/eval/cancer-sizefix32.json": "3756b2bd5ebe655058cced550318e41ceafd7754cfceaddb80b3fa5e01067fb5",
+  "results/eval/cancer-sizefix32.receipt.json.gz": "0606a855e7daedcc7f436aac819456d1ce6b38b1934333502a2262ed4d416c27",
+  "results/eval/cancer-sizefix64.json": "94bb288181932d26b19831c6613026fd51e20d1c98e4d90eeed05155fc326cb5",
+  "results/eval/cancer-sizefix64.receipt.json.gz": "de85c24f787cf7f251de54725ac7d7252ceb1d1cc53535f21f032eed52361e39",
+  "results/eval/mfeat-float64.json": "2b42681de1a72e834be8b1408c35718b4d3e96749c08b1945ddfa6995fe128e0",
+  "results/eval/mfeat-float64.receipt.json.gz": "3e4438b7754b84b53998f194d52c938cfe174e48f7a6780f0c6fc39affd6fba3",
+  "results/eval/mfeat-released.json": "7fdf21d5a3e1fe23504bc232e8b414da09e7df5ca0c64868f6780e50ec1232de",
+  "results/eval/mfeat-released.receipt.json.gz": "85d510bd5341a200e5b31bfe85a600d89eccfa57e6e3e5654ee7ace3b8961159",
+  "results/eval/mfeat-sizefix32.json": "5d458ffd627d586a8b9391888c7724de59880d81e0b91a7a148e4a045bb756c2",
+  "results/eval/mfeat-sizefix32.receipt.json.gz": "bcf4ff40071af588977121e21b1da736b9b07164ae0d1ee6d668c1fc7ea4386b",
+  "results/eval/mfeat-sizefix64.json": "44e332b1d66dd08fc7271ee25a496d7c65efb8ae2fa3f363eaf4615c5d5eaa9a",
+  "results/eval/mfeat-sizefix64.receipt.json.gz": "a0265385bc97fd5f3f8a0ba33f3b9d716ed42ac0ad4f2d3f29f4f039edb366c4",
+  "results/eval/progress.jsonl": "7b038c4d0bd78275009aea207ef05d99953144f74e3c03239a5e780e00966133",
+  "results/eval/seeds-float64.json": "9439e4f4742aaf3f99f5ea5e107f41a04c5ed1f5c121d2a5eabe9cf31bfcc4cc",
+  "results/eval/seeds-float64.receipt.json.gz": "8eb7d4a9b1353cd9e1f68dacd9da3543621c3d80e968ac0b3fc945a5c8cd58d5",
+  "results/eval/seeds-released.json": "0057959e39d9dd0b8bbde183dd75a89e1df89daa5391cc8012dd706b9654f874",
+  "results/eval/seeds-released.receipt.json.gz": "6355f00c1a70a49106f740e5a12e710d127bb47ebd6484f16b0ff53888a242d3",
+  "results/eval/seeds-sizefix32.json": "f255f497ffb32d75d9036abd4309aa367b0fc8887097772fa6f67f8db9c8f7f0",
+  "results/eval/seeds-sizefix32.receipt.json.gz": "0e2bf004158307080297682220db7d7a0a4bd0c5f5787fdac9fb43b658a9c03b",
+  "results/eval/seeds-sizefix64.json": "bf6528a523f789e30c2ee03031d52b6ab125d6511135fe1c2f4c9bda1ee21076",
+  "results/eval/seeds-sizefix64.receipt.json.gz": "11d336ffb2d162c9e7a4856df86875d6829f3d470037696fdec8755c03be745a",
+  "results/extension-primary.md": "845981ed7df9106e2454c86e29768a5149094d5e53e02c6b7b410e8e0b2d509c"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "data hash seeds",
+   "ok": true,
+   "detail": "1f3f83c0d8485ae9148061389d19628607e3f5660e3d6f40ec9102fb398bb12f"
+  },
+  {
+   "name": "data shape seeds equals PROTOCOL.md",
+   "ok": true,
+   "detail": "(210, 7)"
+  },
+  {
+   "name": "recomputed MST of seeds has n-1 edges",
+   "ok": true,
+   "detail": "209 edges, max 1.41339697184"
+  },
+  {
+   "name": "data hash cancer",
+   "ok": true,
+   "detail": "402c585309c399237740f635ef9919dc512cca12cbeb20de5e563a4593f22b64"
+  },
+  {
+   "name": "data shape cancer equals PROTOCOL.md",
+   "ok": true,
+   "detail": "(683, 9)"
+  },
+  {
+   "name": "recomputed MST of cancer has n-1 edges",
+   "ok": true,
+   "detail": "682 edges, max 9.16515138991"
+  },
+  {
+   "name": "data hash mfeat",
+   "ok": true,
+   "detail": "db832668544497d0c06a2c1d1bfa0e17ba672812b7cfa6ed19f0941e19e1d7fa"
+  },
+  {
+   "name": "data shape mfeat equals PROTOCOL.md",
+   "ok": true,
+   "detail": "(2000, 64)"
+  },
+  {
+   "name": "recomputed MST of mfeat has n-1 edges",
+   "ok": true,
+   "detail": "1999 edges, max 22.7523644111"
+  },
+  {
+   "name": "membership: 3 data sets x 4 variants, no extra or missing records",
+   "ok": true,
+   "detail": "12 of 12 records"
+  },
+  {
+   "name": "split: Iris (development slice) absent from evaluation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress.jsonl order equals cohort order x variant order",
+   "ok": true,
+   "detail": "12 lines"
+  },
+  {
+   "name": "every progress line and receipt exited 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: each record equals its receipt stdout and command labels",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "per-record counts and identities consistent with recomputed input PD0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reported overall verdict matches recomputation",
+   "ok": true,
+   "detail": "inconclusive"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap first two progress lines",
+   "rejected": true
+  },
+  {
+   "name": "score change: cancer sizefix64 largest deviation x1.001",
+   "rejected": true
+  },
+  {
+   "name": "score change: mfeat sizefix64 violation count 0 to 1",
+   "rejected": true
+  },
+  {
+   "name": "membership change: drop mfeat float64",
+   "rejected": true
+  },
+  {
+   "name": "membership change: cancer released relabelled as iris",
+   "rejected": true
+  },
+  {
+   "name": "label flip: seeds released and sizefix32 variant labels swapped",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "per_dataset": {
+    "seeds": {
+     "float64_violations": 0,
+     "sizefix64_violations": 0,
+     "float64_truncations": 0,
+     "sizefix64_truncations": 0,
+     "decision": "tie"
+    },
+    "cancer": {
+     "float64_violations": 0,
+     "sizefix64_violations": 0,
+     "float64_truncations": 0,
+     "sizefix64_truncations": 0,
+     "decision": "tie"
+    },
+    "mfeat": {
+     "float64_violations": 0,
+     "sizefix64_violations": 0,
+     "float64_truncations": 0,
+     "sizefix64_truncations": 0,
+     "decision": "tie"
+    }
+   },
+   "sizefix64_zero_violations": 3,
+   "denominator": 3,
+   "overall": "inconclusive"
+  },
+  "input_max_death": {
+   "seeds": 1.4133969718377066,
+   "cancer": 9.16515138991168,
+   "mfeat": 22.752364411119597
+  }
+ },
+ "not_recomputed": "Layout-side PD0 (death-time and cophenetic deviations, truncation counts) needs the 2D layouts, which the runner does not save; those values are checked for internal consistency and against the receipts, not recomputed from coordinates."
+}

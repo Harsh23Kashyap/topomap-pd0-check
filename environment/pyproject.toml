@@ -1,0 +1,15 @@
+[project]
+name = "topomap-pd0-check"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "scikit-learn==1.6.1",
+  "pandas==2.2.3",
+  "mlpack==4.6.2",
+  "pytest==8.3.5",
+]
+
+[tool.uv]
+package = false

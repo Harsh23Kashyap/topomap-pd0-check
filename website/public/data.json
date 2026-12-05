@@ -1,0 +1,359 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "With the corrected size update and float64 storage, 0 PD0 death times violated the 1e-5 tolerance on 3 of 3 data sets (Seeds, Cancer, Mfeat).",
+   "display_values": [
+    "0",
+    "1e-5",
+    "3",
+    "64"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The control, the released union with float64 storage, also had 0 violations and 0 hull truncations on 3 of 3 data sets, so the sealed test was inconclusive.",
+   "display_values": [
+    "0",
+    "3",
+    "64"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "On Iris the released Python code had 5 of 149 PD0 death times off by more than 1e-5 relative (largest 1.30e-2), with 2 hull truncations.",
+   "display_values": [
+    "5",
+    "149",
+    "1e-5",
+    "1.30e-2",
+    "2"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "With float64 storage and the released union, Iris still had 5 of 149 violations (largest 4.10e-2).",
+   "display_values": [
+    "64",
+    "5",
+    "149",
+    "4.10e-2"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Correcting the size update in UnionFind.union gave 0 of 149 violations on Iris in float32 (8.08e-7) and float64 (1.32e-15).",
+   "display_values": [
+    "0",
+    "149",
+    "32",
+    "64",
+    "8.08e-7",
+    "1.32e-15"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "In float32 storage with 0 truncations, the shipped code violated PD0 on Seeds 164 of 209, Cancer 9 of 682 and Mfeat 1421 of 1999 death times.",
+   "display_values": [
+    "32",
+    "0",
+    "164",
+    "209",
+    "9",
+    "682",
+    "1421",
+    "1999"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The corrected union in float32 still violated on Cancer (12 of 682) and Mfeat (1410 of 1999).",
+   "display_values": [
+    "32",
+    "12",
+    "682",
+    "1410",
+    "1999"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "The clean rerun matched: 12 of 12 runs, 192 fields compared, 0 differences.",
+   "display_values": [
+    "12",
+    "192",
+    "0"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "The paper's C++ release was not run; this tests the Python release at commit a7efc44.",
+   "display_values": []
+  }
+ ],
+ "cases": [
+  {
+   "id": "iris-released",
+   "dataset": "Iris",
+   "slice": "development",
+   "variant": "released",
+   "union": "released",
+   "storage": "float32",
+   "deaths": "149",
+   "violations": "5",
+   "truncations": "2",
+   "max_rel_dev": "1.30e-2",
+   "source": "results/dev-2/iris-released.json",
+   "claim_ids": [
+    "C3"
+   ]
+  },
+  {
+   "id": "iris-float64",
+   "dataset": "Iris",
+   "slice": "development",
+   "variant": "float64",
+   "union": "released",
+   "storage": "float64",
+   "deaths": "149",
+   "violations": "5",
+   "truncations": null,
+   "max_rel_dev": "4.10e-2",
+   "source": "results/dev/iris-float64.json",
+   "claim_ids": [
+    "C4"
+   ]
+  },
+  {
+   "id": "iris-sizefix32",
+   "dataset": "Iris",
+   "slice": "development",
+   "variant": "sizefix32",
+   "union": "corrected",
+   "storage": "float32",
+   "deaths": "149",
+   "violations": "0",
+   "truncations": "0",
+   "max_rel_dev": "8.08e-7",
+   "source": "results/dev-2/iris-sizefix32.json",
+   "claim_ids": [
+    "C5"
+   ]
+  },
+  {
+   "id": "iris-sizefix64",
+   "dataset": "Iris",
+   "slice": "development",
+   "variant": "sizefix64",
+   "union": "corrected",
+   "storage": "float64",
+   "deaths": "149",
+   "violations": "0",
+   "truncations": "0",
+   "max_rel_dev": "1.32e-15",
+   "source": "results/dev-2/iris-sizefix64.json",
+   "claim_ids": [
+    "C5"
+   ]
+  },
+  {
+   "id": "seeds-released",
+   "dataset": "Seeds",
+   "slice": "sealed",
+   "variant": "released",
+   "union": "released",
+   "storage": "float32",
+   "deaths": "209",
+   "violations": "164",
+   "truncations": "0",
+   "max_rel_dev": null,
+   "source": "results/eval/seeds-released.json",
+   "claim_ids": [
+    "C6"
+   ]
+  },
+  {
+   "id": "seeds-float64",
+   "dataset": "Seeds",
+   "slice": "sealed",
+   "variant": "float64",
+   "union": "released",
+   "storage": "float64",
+   "deaths": "209",
+   "violations": "0",
+   "truncations": "0",
+   "max_rel_dev": null,
+   "source": "results/eval/seeds-float64.json",
+   "claim_ids": [
+    "C2"
+   ]
+  },
+  {
+   "id": "seeds-sizefix32",
+   "dataset": "Seeds",
+   "slice": "sealed",
+   "variant": "sizefix32",
+   "union": "corrected",
+   "storage": "float32",
+   "deaths": "209",
+   "violations": "0",
+   "truncations": "0",
+   "max_rel_dev": null,
+   "source": "results/eval/seeds-sizefix32.json",
+   "claim_ids": [
+    "C6",
+    "C7"
+   ]
+  },
+  {
+   "id": "seeds-sizefix64",
+   "dataset": "Seeds",
+   "slice": "sealed",
+   "variant": "sizefix64",
+   "union": "corrected",
+   "storage": "float64",
+   "deaths": "209",
+   "violations": "0",
+   "truncations": "0",
+   "max_rel_dev": null,
+   "source": "results/eval/seeds-sizefix64.json",
+   "claim_ids": [
+    "C1"
+   ]
+  },
+  {
+   "id": "cancer-released",
+   "dataset": "Cancer",
+   "slice": "sealed",
+   "variant": "released",
+   "union": "released",
+   "storage": "float32",
+   "deaths": "682",
+   "violations": "9",
+   "truncations": "0",
+   "max_rel_dev": null,
+   "source": "results/eval/cancer-released.json",
+   "claim_ids": [
+    "C6"
+   ]
+  },
+  {
+   "id": "cancer-float64",
+   "dataset": "Cancer",
+   "slice": "sealed",
+   "variant": "float64",
+   "union": "released",
+   "storage": "float64",
+   "deaths": "682",
+   "violations": "0",
+   "truncations": "0",
+   "max_rel_dev": null,
+   "source": "results/eval/cancer-float64.json",
+   "claim_ids": [
+    "C2"
+   ]
+  },
+  {
+   "id": "cancer-sizefix32",
+   "dataset": "Cancer",
+   "slice": "sealed",
+   "variant": "sizefix32",
+   "union": "corrected",
+   "storage": "float32",
+   "deaths": "682",
+   "violations": "12",
+   "truncations": "0",
+   "max_rel_dev": null,
+   "source": "results/eval/cancer-sizefix32.json",
+   "claim_ids": [
+    "C7"
+   ]
+  },
+  {
+   "id": "cancer-sizefix64",
+   "dataset": "Cancer",
+   "slice": "sealed",
+   "variant": "sizefix64",
+   "union": "corrected",
+   "storage": "float64",
+   "deaths": "682",
+   "violations": "0",
+   "truncations": "0",
+   "max_rel_dev": null,
+   "source": "results/eval/cancer-sizefix64.json",
+   "claim_ids": [
+    "C1"
+   ]
+  },
+  {
+   "id": "mfeat-released",
+   "dataset": "Mfeat",
+   "slice": "sealed",
+   "variant": "released",
+   "union": "released",
+   "storage": "float32",
+   "deaths": "1999",
+   "violations": "1421",
+   "truncations": "0",
+   "max_rel_dev": null,
+   "source": "results/eval/mfeat-released.json",
+   "claim_ids": [
+    "C6"
+   ]
+  },
+  {
+   "id": "mfeat-float64",
+   "dataset": "Mfeat",
+   "slice": "sealed",
+   "variant": "float64",
+   "union": "released",
+   "storage": "float64",
+   "deaths": "1999",
+   "violations": "0",
+   "truncations": "0",
+   "max_rel_dev": null,
+   "source": "results/eval/mfeat-float64.json",
+   "claim_ids": [
+    "C2"
+   ]
+  },
+  {
+   "id": "mfeat-sizefix32",
+   "dataset": "Mfeat",
+   "slice": "sealed",
+   "variant": "sizefix32",
+   "union": "corrected",
+   "storage": "float32",
+   "deaths": "1999",
+   "violations": "1410",
+   "truncations": "0",
+   "max_rel_dev": null,
+   "source": "results/eval/mfeat-sizefix32.json",
+   "claim_ids": [
+    "C7"
+   ]
+  },
+  {
+   "id": "mfeat-sizefix64",
+   "dataset": "Mfeat",
+   "slice": "sealed",
+   "variant": "sizefix64",
+   "union": "corrected",
+   "storage": "float64",
+   "deaths": "1999",
+   "violations": "0",
+   "truncations": "0",
+   "max_rel_dev": null,
+   "source": "results/eval/mfeat-sizefix64.json",
+   "claim_ids": [
+    "C1"
+   ]
+  }
+ ],
+ "tolerance": "1e-5",
+ "topomap_commit": "a7efc4455cf4129f5e592efbf3cb4b036214cf8e",
+ "data_sha256": "2631c140bba2655a6388e6a3fd02807ea72ec7113bef6697fe1e641368cf02b0"
+}

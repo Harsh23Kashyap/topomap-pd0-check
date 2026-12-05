@@ -1,0 +1,12 @@
+{"t": "2026-12-01T18:36:00", "dataset": "seeds", "variant": "released", "returncode": 0, "seconds": 3.375}
+{"t": "2026-12-01T18:36:03", "dataset": "seeds", "variant": "float64", "returncode": 0, "seconds": 3.247}
+{"t": "2026-12-01T18:36:07", "dataset": "seeds", "variant": "sizefix32", "returncode": 0, "seconds": 3.81}
+{"t": "2026-12-01T18:36:11", "dataset": "seeds", "variant": "sizefix64", "returncode": 0, "seconds": 3.592}
+{"t": "2026-12-01T18:36:14", "dataset": "cancer", "variant": "released", "returncode": 0, "seconds": 3.586}
+{"t": "2026-12-01T18:36:18", "dataset": "cancer", "variant": "float64", "returncode": 0, "seconds": 3.815}
+{"t": "2026-12-01T18:36:23", "dataset": "cancer", "variant": "sizefix32", "returncode": 0, "seconds": 4.465}
+{"t": "2026-12-01T18:36:27", "dataset": "cancer", "variant": "sizefix64", "returncode": 0, "seconds": 4.573}
+{"t": "2026-12-01T18:36:33", "dataset": "mfeat", "variant": "released", "returncode": 0, "seconds": 5.551}
+{"t": "2026-12-01T18:36:40", "dataset": "mfeat", "variant": "float64", "returncode": 0, "seconds": 7.199}
+{"t": "2026-12-01T18:36:46", "dataset": "mfeat", "variant": "sizefix32", "returncode": 0, "seconds": 6.318}
+{"t": "2026-12-01T18:36:52", "dataset": "mfeat", "variant": "sizefix64", "returncode": 0, "seconds": 5.77}

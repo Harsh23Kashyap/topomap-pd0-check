@@ -1,0 +1,6 @@
+# Structural numbers: years, arXiv id, proposition number, software and license versions
+2020
+2009.01512
+1
+4.6
+4.0

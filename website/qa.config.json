@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-059-bench"],
+  "steps": [
+    {"name": "choose Mfeat released float32", "actions": [{"click": "[data-case=mfeat-released]"}], "expect": [{"text": ["#sheet-violations", "1421 of 1999"]}]},
+    {"name": "compare with Mfeat corrected float64", "actions": [{"select": ["#compare", "mfeat-sizefix64"]}], "expect": [{"text": ["#compare-out", "Same data set"]}]},
+    {"name": "open methods and limits", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}
