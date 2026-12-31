@@ -44,7 +44,7 @@ main { min-height: 100vh; }
 @media (hover: hover) and (pointer: fine) { .masthead nav a:hover { color: var(--accent); } }
 
 h1, h2, h3 { font-weight: 400; line-height: 1.25; }
-h1 { font-size: min(2.25rem, 9vw); margin: 0 0 1.5rem; max-width: 22ch; }
+h1 { font-size: min(2.25rem, 9vw); margin: 0 0 1.5rem; max-width: 22ch; overflow-wrap: anywhere; }
 h2 { font-size: min(1.625rem, 7vw); margin: 3rem 0 1rem; }
 h3 { font-size: 1.1875rem; font-weight: 600; margin: 1.75rem 0 0.5rem; }
 p, li { max-width: 68ch; }
