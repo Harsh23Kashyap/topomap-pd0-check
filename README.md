@@ -1,5 +1,7 @@
 # TopoMap PD0 check on the Python release
 
+[Study website](https://harsh23kashyap.github.io/topomap-pd0-check/)
+
 An independent study of TopoMap: A 0-dimensional Homology Preserving Projection of High-Dimensional Data (arXiv 2009.01512v1); not affiliated with or endorsed by its authors.
 
 Built by Harsh Kashyap.
