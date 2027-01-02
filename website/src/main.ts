@@ -72,7 +72,7 @@ function render(data: StudyData): void {
       input.name = "case";
       input.value = c.id;
       input.checked = c.id === selected;
-      input.addEventListener("change", () => { selected = c.id; update(); });
+      input.addEventListener("change", () => { selected = c.id; update(true); });
       const text = el("span", "case-text");
       text.append(el("span", "case-id", c.id), el("span", "case-desc", `${c.union} union, ${c.storage}`));
       row.append(input, text, el("span", "fig case-count", `${c.violations} of ${c.deaths}`));
@@ -85,7 +85,7 @@ function render(data: StudyData): void {
   const select = document.querySelector<HTMLSelectElement>("#compare")!;
   select.replaceChildren(new Option("No comparison", ""), ...cases.map((c) => new Option(`${c.id} (${caseName(c)})`, c.id)));
   select.value = compare;
-  select.addEventListener("change", () => { compare = select.value; update(); });
+  select.addEventListener("change", () => { compare = select.value; update(true); });
 
   function sheetFor(c: Case): void {
     document.querySelector("#sheet-title")!.textContent = `Run: ${caseName(c)}`;
@@ -135,11 +135,20 @@ function render(data: StudyData): void {
     out.replaceChildren(region, el("p", "muted", note));
   }
 
-  function update(): void {
+  function update(announce = false): void {
     const c = byId.get(selected)!;
     for (const input of list.querySelectorAll<HTMLInputElement>("input[name=case]")) input.checked = input.value === selected;
     sheetFor(c);
-    compareFor(c, compare ? byId.get(compare) : undefined);
+    const other = compare ? byId.get(compare) : undefined;
+    compareFor(c, other);
+    const status = document.querySelector("#case-status")!;
+    if (announce) {
+      status.textContent = other
+        ? `${caseName(c)}: ${c.violations} of ${c.deaths} outside tolerance. ${caseName(other)}: ${other.violations} of ${other.deaths}.`
+        : `${caseName(c)}: ${c.violations} of ${c.deaths} outside tolerance.`;
+    } else {
+      status.textContent = "";
+    }
     writePrefs(PREFS_KEY, { selected, compare });
   }
 
