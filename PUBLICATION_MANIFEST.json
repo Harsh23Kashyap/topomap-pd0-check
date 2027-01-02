@@ -1,5 +1,5 @@
 {
-  ".github/workflows/pages.yml": "790b40a071990a9f633067fe49449039724d56be42e5e09ce9781d6f8db3590b",
+  ".github/workflows/pages.yml": "b731a71ca68181dcee123d7c03a977983685e5e4719f7e247b4454cd0ba32fe4",
   ".gitignore": "8e3001c724403c3c107f6fff96d16009bbaae72e529c9b3eb1785ef171978e98",
   "BASELINE_FIDELITY.md": "f73f72eafa08d5f8ed3788cc3e6a637e9f33cde6e5647079f0b790954e57e116",
   "CLAIMS.md": "d5c5df3d85bd9cbbb20be1db9ed75bed81d98be6dcf55027c2cf2df8c8f465ba",
@@ -47,6 +47,7 @@
   "qa/screenshots/tablet-expanded.png": "f5b315d267b909dca7fc199755c2b969a6c315cdfc8b3058754e256129dd74ec",
   "qa/screenshots/tablet-home.png": "fe3d921a678a03bd747a159d49c41099c804e14010373a13e2c23c3f1b2ad8da",
   "qa/screenshots/tablet-text-200.png": "45b383bcb73a6a74ca1b88fa86441a2e78851ace17b4b074315a02f3555381fd",
+  "release/opening.py": "25c4547ef16affedf82ec143ad663250a0850719c428571f8a16a6f6a7a3b00a",
   "release/verify.py": "4dddb44549589b28e14b90a87138a8e1647ea6cc56c257990470101011a4411b",
   "results/dev-2/iris-float64.json": "62ef6e6df731cccf757614e740837a8cbdab8bcd0a66738c4b598236ab0ffe5f",
   "results/dev-2/iris-released.json": "047ed5d185389c10c85292ee05a4346543c9b450c6bcfb59c6ef88053ae43f84",
